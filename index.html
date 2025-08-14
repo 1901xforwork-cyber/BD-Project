@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday!</title>
+<style>
+html, body {
+  height: 100%;     
+  margin: 0;          
+}
+
+body { 
+  font-family: Arial, sans-serif; 
+  text-align: center; 
+  background-color: #fff0f5; 
+  display: flex;             
+  justify-content: center;   
+  align-items: center;     
+  flex-direction: column;   
+}
+
+button { 
+  padding: 10px 20px; 
+  font-size: 18px; 
+  margin: 10px; 
+  cursor: pointer; 
+  border-radius: 10px; 
+  background-color: #ff69b4; 
+  color: white; 
+  border: none; 
+}
+
+img { 
+  border-radius: 15px; 
+  margin: 20px 0; 
+  max-width: 30%;
+}
+
+#circle {
+  width: 200px;             
+  height: 200px;
+  background-color: #ff69b4;
+  border-radius: 50%;
+  display: flex;           
+  flex-direction: column;   
+  justify-content: center;  
+  align-items: center;       
+  font-size: 24px;           
+  color: white;
+  cursor: pointer;
+  margin: 50px auto;        
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div id="part1">
+  <p> ˚˖𓍢🌷͙֒✧🩷˚.🎀༘⋆<br><br>
+    你好,我是你的泰国女朋友。<br>
+    虽然我在泰国, 但互联网让我们能够相遇。<br>
+    试着点击“READY”看看吧。<br>
+    <br>
+    Hello, I'm your Thai girlfriend. Even though I'm in Thailand, <br>
+    the internet allows us to meet. Try clicking on “Ready” and see.
+  </p>
+  <button onclick="showPart2()">READY</button>
+</div>
+
+<div id="part2" style="display:none;">
+  <p>₊✩‧₊˚౨ৎ˚₊✩‧₊<br><br>
+    惊喜！漂亮的女孩来了，嘻嘻。你一定很好奇礼物是什么吧？<br>
+    那就试着点击 “打开礼物盒” 吧。<br>
+ Surprise! The beautiful girl is here, hehe. <br>
+ You're curious about what the gift is, right? Then try clicking “Open the gift box”!
+  </p>
+  <img src="me.jpg" alt="Me">
+  <button onclick="showPart3()">۶ৎ<br>
+    打开礼物盒<br>
+    Open the gift box
+  </button>
+</div>
+
+<div id="part3" style="display:none;">
+  <p>🥊🥊🥊🗝₊˚⊹♡ 🥊🥊🥊<br>哎呀!!! 不过你必须先把这个圆靶打到10,000分才能打开礼物哦♡♡♡ <br>
+    点击来打吧, 加油 o(^__^)o 我的泰拳选手<br>
+    你一定能做到的, 我知道你的拳头很有力 o(≧▽≦)o <br>
+Oh!!! But you have to hit this round target to 10,000 points before you can open the gift <br>
+♡♡♡ Click to punch, come on o(^__^)o my Thai boxer, you can definitely do it <br>
+I know your fists are very powerful o(≧▽≦)o</p>
+  <div id="circle" onclick="addPoint()">👊<br>
+    在这里打！<br>
+PUNCH HERE!</div>
+  <p>POINTS: <span id="score">0</span></p>
+</div>
+
+<div id="part4" style="display:none;">
+  <p>🥊 ( ๑ ˃̵ᴗ˂̵)و ♡ 🥊 <br><br>
+    Congratulations! You scored <span id="finalScore"></span> POINTS! <br>
+    My Boyfriend is THE BEST ! <br>
+恭喜！你得到了 WOW <span id="finalScore"></span> 分! <br>
+我的男朋友最棒！  </p>
+  <button onclick="showPart5()">🎁<br>
+    Open the present box <br> 
+    开启礼物盒</button>
+</div>
+
+<div id="part5" style="display:none;">
+  <p>♡来打开吧，打开后这是…♡<br>
+Let's open it! here is…</p>
+  <img src="tart.jpg" alt="Egg Tart">
+  <p>  >3 🍳  ༘ 👩🏻‍🍳◞˚ₓ   <br><br>
+    惊喜！我为你做了蛋挞蛋糕，花了很长时间呢。<br>
+    <br>
+Surprise! I made an egg tart cake for you, it took a long time.</p>
+  <button onclick="showPart6()">哦，我还有一些东西想给你，试着点击看看有什么藏着吧。<br>
+Oh, I still have something for you. Try clicking to see what's hidden!</button>
+</div>
+
+<div id="part6" style="display:none;">
+  <p>🎂🎂🎂<br><br>
+    ❤️这是我们一起的美好照片❤️ <br>
+    谢谢你走进我的生活，祝你一切顺利和幸福<br>
+    我会永远在你身边，爱你。<br>
+    These are our lovely pictures together<br>
+    Thank you for coming into my life. I wish you all the best and happiness.<br>
+    I will always be here for you. Love you.
+</p>
+  <img src="memory1.jpg" alt="Memory">
+</div>
+
+<script>
+let score = 0;
+const goal = 10000;
+
+function showPart2() {
+  document.getElementById("part1").style.display = "none";
+  document.getElementById("part2").style.display = "block";
+}
+
+function showPart3() {
+  document.getElementById("part2").style.display = "none";
+  document.getElementById("part3").style.display = "block";
+}
+
+function addPoint() {
+  score += 1000;
+  if(score > goal) score = goal;
+  document.getElementById("score").innerText = score;
+  if(score >= goal) {
+    document.getElementById("finalScore").innerText = score;
+    showPart4();
+  }
+}
+
+function showPart4() {
+  document.getElementById("part3").style.display = "none";
+  document.getElementById("part4").style.display = "block";
+}
+
+function showPart5() {
+  document.getElementById("part4").style.display = "none";
+  document.getElementById("part5").style.display = "block";
+}
+
+function showPart6() {
+  document.getElementById("part5").style.display = "none";
+  document.getElementById("part6").style.display = "block";
+}
+</script>
+
+</body>
+</html>
